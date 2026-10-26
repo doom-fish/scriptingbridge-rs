@@ -139,7 +139,7 @@ fn send_event_passes_variadic_parameters() -> Result<()> {
         )?
         .and_then(|descriptor| descriptor.string_value())
         .expect("name of disk 1");
-    assert!(!one.is_empty());
+    assert_ne!(one, "");
 
     let text = AppleEventDescriptor::with_type_code(four_char_code(*b"utxt"))?;
     let two = application
