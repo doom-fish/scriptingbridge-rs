@@ -17,6 +17,22 @@ Requires macOS 13 or later. The crate covers six logical areas:
 
 See [`COVERAGE.md`](COVERAGE.md) for the API-by-API matrix.
 
+## Requirements
+
+Build an `x86_64` macOS binary with a deployment target of macOS 13.0 or later. Rust builds
+`x86_64` macOS binaries for macOS 10.12 by default. With that target, the binary loads the Swift runtime
+through `@rpath` and stops at launch with an error such as
+`Library not loaded: @rpath/libswiftCore.dylib`. Set `MACOSX_DEPLOYMENT_TARGET=13.0` in the
+environment, or set it for the project in `.cargo/config.toml`:
+
+```toml
+[env]
+MACOSX_DEPLOYMENT_TARGET = "13.0"
+```
+
+Cargo does not link the binary again when only this variable changes, so run `cargo clean`
+after you set it.
+
 ## Installation
 
 ```toml
