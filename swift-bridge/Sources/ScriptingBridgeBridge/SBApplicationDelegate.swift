@@ -13,7 +13,7 @@ public typealias SBRSApplicationDelegateCallback = @convention(c) (
 
 public typealias SBRSApplicationDelegateContextHook = @convention(c) (UnsafeMutableRawPointer?) -> Void
 
-final class SBRSDefaultApplicationDelegate: NSObject, SBApplicationDelegate {
+final class SBRSDefaultApplicationDelegate: NSObject, SBApplicationDelegate, @unchecked Sendable {
   static let shared = SBRSDefaultApplicationDelegate()
 
   func eventDidFail(_ event: UnsafePointer<AppleEvent>, withError error: Error) -> Any? {

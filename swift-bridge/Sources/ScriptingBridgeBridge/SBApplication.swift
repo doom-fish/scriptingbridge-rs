@@ -329,7 +329,7 @@ public func sb_application_launch(
   // the calling Rust frame's stack; if the launch exceeds the timeout below this function
   // returns and that stack slot is reclaimed, so a later write from the still-pending
   // handler would be a use-after-free. Only the calling thread touches `errorOut`.
-  final class LaunchOutcome {
+  final class LaunchOutcome: @unchecked Sendable {
     let lock = NSLock()
     var didLaunch = false
     var errorMessage: String?

@@ -37,7 +37,7 @@ after you set it.
 
 ```toml
 [dependencies]
-scriptingbridge-rs = "0.4"
+scriptingbridge-rs = "0.5"
 ```
 
 ## Quick start
